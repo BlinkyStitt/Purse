@@ -1,5 +1,7 @@
 on:
   push:  # NOTE: All branches (but checks concurrency)
+    branches-ignore: ["main"]
+    tags: ["**"]
   pull_request:
     branches: [main]
 
