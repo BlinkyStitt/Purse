@@ -13,10 +13,17 @@ name: Test
 
 jobs:
   functional:
+    name: functional / Native contract tests
     runs-on: ubuntu-latest
     steps:
     - uses: actions/checkout@v2
     - uses: ApeWorX/github-action@v3
+    - name: Install Vyper with access to Python packages
+      run: |
+        python -m pip install vyper==0.4.3
+        mkdir -p "$RUNNER_TEMP/vvm"
+        ln -s "$(command -v vyper)" "$RUNNER_TEMP/vvm/vyper-0.4.3"
+        echo "VVM_BINARY_PATH=$RUNNER_TEMP/vvm" >> "$GITHUB_ENV"
     - run: ape compile --size
     - uses: foundry-rs/foundry-toolchain@v1
     - run: ape test -s --gas --coverage
